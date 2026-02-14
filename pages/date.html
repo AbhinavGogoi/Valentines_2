@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Our Next Date 💫</title>
+
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/date.css" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="date-body">
+    <div class="heart-bg"></div>
+
+    <!-- Header -->
+    <header class="date-header">
+      <a href="../home.html" class="back-btn" id="back-home">← Back</a>
+      <h1 class="date-title">Our Next Date 💕</h1>
+    </header>
+
+    <main class="date-container">
+      <p class="date-subtitle">
+        Pick what feels right… I’ll take care of everything ✨
+      </p>
+
+      <section class="date-section">
+        <h2>🍽 Food</h2>
+        <div class="date-grid">
+          <div class="date-card" data-group="food">
+            <img src="../assets/date/food/continental.jpeg" />
+            <h3>Continental</h3>
+          </div>
+          <div class="date-card" data-group="food">
+            <img src="../assets/date/food/indian.jpeg" />
+            <h3>Indian</h3>
+          </div>
+          <div class="date-card" data-group="food">
+            <img src="../assets/date/food/chinese.jpeg" />
+            <h3>Chinese</h3>
+          </div>
+          <div class="date-card" data-group="food">
+            <img src="../assets/date/food/street.jpeg" />
+            <h3>Street Food</h3>
+          </div>
+        </div>
+      </section>
+
+      <section class="date-section">
+        <h2>📍 Place</h2>
+        <div class="date-grid">
+          <div class="date-card" data-group="place">
+            <img src="../assets/date/place/restaurant.jpeg" />
+            <h3>Restaurant</h3>
+          </div>
+          <div class="date-card" data-group="place">
+            <img src="../assets/date/place/kiit-street.jpg" />
+            <h3>Streets of KIIT</h3>
+          </div>
+          <div class="date-card" data-group="place">
+            <img src="../assets/date/place/room-food.jpeg" />
+            <h3>Order food & eat together in hotel room</h3>
+          </div>
+          <div class="date-card" data-group="place">
+            <img src="../assets/date/place/travel-food.jpeg" />
+            <h3>Travel picnic</h3>
+          </div>
+        </div>
+      </section>
+
+      <section class="date-section">
+        <h2>🎶 Vibe</h2>
+        <div class="date-grid">
+          <div class="date-card" data-group="vibe">
+            <img src="../assets/date/vibe/adventure.jpeg" />
+            <h3>Adventure & fun</h3>
+          </div>
+          <div class="date-card" data-group="vibe">
+            <img src="../assets/date/vibe/movie.jpeg" />
+            <h3>Chill in room + movie</h3>
+          </div>
+          <div class="date-card" data-group="vibe">
+            <img src="../assets/date/vibe/long-drive.jpeg  " />
+            <h3>Restaurant & long ride</h3>
+          </div>
+          <div class="date-card" data-group="vibe">
+            <img src="../assets/date/vibe/Arcade.jpeg" />
+            <h3>Bowling / Arcade</h3>
+          </div>
+        </div>
+      </section>
+
+      <section class="date-section">
+        <h2>🎬 Activity</h2>
+        <div class="date-grid">
+          <div class="date-card" data-group="activity">
+            <img src="../assets/date/activity/sleep-movie.jpeg" />
+            <h3>Sleep, eat & movie</h3>
+          </div>
+          <div class="date-card" data-group="activity">
+            <img src="../assets/date/activity/arcade-game.jpeg" />
+            <h3>Arcade games</h3>
+          </div>
+          <div class="date-card" data-group="activity">
+            <img src="../assets/date/activity/bookstore.jpeg" />
+            <h3>Bookstore & Ekamra Van</h3>
+          </div>
+          <div class="date-card" data-group="activity">
+            <img src="../assets/date/activity/long-ride.jpeg" />
+            <h3>Long ride</h3>
+          </div>
+        </div>
+      </section>
+
+      <button class="lock-btn" disabled>Lock the Date 💖</button>
+
+      <p class="lock-hint">Choose one from each to unlock ✨</p>
+      <div class="preview-overlay">
+        <div class="preview-card">
+          <h2>Our Date 💖</h2>
+
+          <textarea id="preview-message"></textarea>
+
+          <div class="preview-actions">
+            <button class="edit-btn">Edit</button>
+            <button class="send-btn">Send 💌</button>
+          </div>
+
+          <button class="close-preview">✕</button>
+        </div>
+      </div>
+      <div class="celebration"></div>
+    </main>
+
+    <script src="../js/date.js" defer></script>
+  </body>
+</html>

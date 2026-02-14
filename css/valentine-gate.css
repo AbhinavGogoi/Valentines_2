@@ -1,0 +1,121 @@
+/* =========================
+   BASE
+========================= */
+.gate-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255,180,150,0.12), transparent 45%),
+    linear-gradient(180deg, #070609, #0e0c12);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  overflow: hidden;
+}
+
+.fade-in {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.fade-out {
+  animation: fadeOut 1s ease forwards;
+}
+
+/* =========================
+   BIG HEART BACKGROUND
+========================= */
+.gate-heart-bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 520px;
+  opacity: 0.25;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+
+  animation: heartPulse 6s ease-in-out infinite;
+}
+
+/* =========================
+   CONTENT
+========================= */
+.gate-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 600px;
+  padding: 40px;
+}
+
+.gate-container h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  margin-bottom: 16px;
+
+  background: linear-gradient(45deg, #ff9ecb, #c77dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gate-container p {
+  font-size: 1.1rem;
+  opacity: 0.85;
+  margin-bottom: 40px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.gate-actions {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+
+button {
+  padding: 14px 36px;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.yes-btn {
+  background: linear-gradient(45deg, #ff8ecb, #ffb4a2);
+  color: #2a0a14;
+  box-shadow: 0 12px 30px rgba(255,120,160,0.4);
+}
+
+.yes-btn:hover {
+  transform: scale(1.08);
+}
+
+.no-btn {
+  background: rgba(255,255,255,0.08);
+  color: #ffd6c9;
+  backdrop-filter: blur(6px);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes heartPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}

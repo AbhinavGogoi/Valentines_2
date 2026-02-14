@@ -1,0 +1,567 @@
+/* ======================================================
+   HOME BACKGROUND
+====================================================== */
+.home-body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(255,180,150,0.12), transparent 45%),
+    linear-gradient(180deg, #070609, #0e0c12);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ======================================================
+   HERO SECTION BASE
+====================================================== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 3vw 40px;
+
+ display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 60px;  
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,120,140,0.15), transparent 60%);
+  filter: blur(80px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,120,140,0.15), transparent 60%);
+  filter: blur(80px);
+  opacity: 0.6;
+  pointer-events: none;
+  animation: pulseOverlay 6s ease-in-out infinite;
+}
+@keyframes pulseOverlay {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 0.9; }
+}
+.hero-gif{
+  display:flex;
+  justify-content: center;
+  flex-direction: column;
+}
+/* ======================================================
+   PHOTO STACK
+====================================================== */
+.photo-stack {
+  position: relative;
+  width: 520px;
+  height: 620px;
+  z-index: 2;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  border-radius: 18px;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.55);
+
+  opacity: 0;
+  transform: scale(0.94) rotate(-10deg);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+
+  z-index: 1;
+}
+
+.hero-photo.active {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  z-index: 3;
+}
+
+.hero-photo.next {
+  opacity: 0.75;
+  transform: scale(0.97) rotate(-8deg) translateY(6px);
+  z-index: 2;
+}
+
+.hero-photo.last {
+  opacity: 0.45;
+  transform: scale(0.94) rotate(-8deg) translateY(14px);
+  z-index: 1;
+}
+
+/* ======================================================
+   HERO POEM + GIF
+====================================================== */
+.hero-poem {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 14px;
+  max-width: 360px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  letter-spacing: 0.6px;
+  text-align: center;
+  color: rgba(255, 210, 200, 0.75);
+
+  opacity: 0;
+  transform: translateY(8px);
+  animation: poemFade 1.2s ease forwards;
+  animation-delay: 1.1s;
+}
+
+.hero-gif-img {
+  width: 320px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(255,120,140,0.35);
+}
+
+/* ======================================================
+   HERO DIVIDER
+====================================================== */
+.hero-divider {
+  width: 2px;
+  height: 60%;
+  align-self: center;
+
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255,160,160,0.45),
+    rgba(255,200,170,0.35),
+    transparent
+  );
+
+  filter: blur(6px);
+  opacity: 0.6;
+  z-index: 2;
+}
+
+/* ======================================================
+   HEART SECTION
+====================================================== */
+.hero-heart {
+  position: relative;
+  flex: 1;
+  text-align: center;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 8rem;
+  animation: heartPulse 2.6s ease-in-out infinite;
+}
+
+.heart-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 380px;
+  height: 380px;
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(255,120,140,0.35),
+    transparent 70%
+  );
+
+  filter: blur(40px);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+.hero-text {
+  margin-top: 20px;
+  font-size: 1.3rem;
+  color: #ffd6c9;
+  font-family: "Playfair Display", serif;
+}
+
+/* ======================================================
+   BACKGROUND HEART (BLURRED)
+====================================================== */
+.hero-bg-heart {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 520px;
+  color: rgba(255,120,150,0.9);
+
+  opacity: 0.35;
+  filter: blur(70px);
+
+  pointer-events: none;
+  z-index: 0;
+
+  animation:
+    heartPulseBg 6s ease-in-out infinite,
+    heartRotate 40s linear infinite;
+}
+
+/* ======================================================
+   SCROLL INVITE
+====================================================== */
+.scroll-invite {
+  position: relative;
+  left: 50%;
+  bottom: 32px;
+  transform: translateX(-50%);
+
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  color: rgba(255,220,210,0.75);
+
+  animation: inviteFloat 2.6s ease-in-out infinite;
+}
+
+.scroll-arrow {
+  font-size: 1.2rem;
+  margin-top: 6px;
+}
+
+/* ======================================================
+   PAGE BASE
+====================================================== */
+.home-container {
+  position: relative;
+  z-index: 2;
+  padding-top: 4vh;
+  text-align: center;
+}
+
+.home-container h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3.2rem;
+  letter-spacing: 1px;
+
+  background: linear-gradient(45deg, #ff9ecb, #c77dff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-container p {
+  margin-top: 14px;
+  font-size: 1.15rem;
+  opacity: 0.85;
+}
+
+/* ======================================================
+   CARD GRID
+====================================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 32px;
+  width: 90%;
+  margin: 60px auto;
+}
+
+.card {
+  aspect-ratio: 1 / 1;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255, 92, 92, 0.9),
+    rgba(69, 0, 0, 0.75)
+  );
+
+  backdrop-filter: blur(8px);
+  border-radius: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  font-size: 1.08rem;
+  font-weight: 500;
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.6),
+    0 12px 25px rgba(0,0,0,0.08);
+
+  transition: scale 0.3s ease, box-shadow 0.3s ease;
+  animation: float 5s ease-in-out infinite;
+}
+
+.card:hover {
+  scale: 1.06;
+}
+
+/* Card animation delays */
+.card:nth-child(1) { animation-delay: 0s; }
+.card:nth-child(2) { animation-delay: 0.8s; }
+.card:nth-child(3) { animation-delay: 1.6s; }
+.card:nth-child(4) { animation-delay: 2.4s; }
+
+/* ======================================================
+   CARD GLOW THEMES
+====================================================== */
+.glow-memory:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.8),
+    0 20px 40px rgba(255,180,120,0.35),
+    0 0 30px rgba(255,210,150,0.7);
+}
+
+.glow-expect:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.8),
+    0 20px 40px rgba(255,120,190,0.35),
+    0 0 30px rgba(255,160,220,0.7);
+}
+
+.glow-date:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.8),
+    0 20px 40px rgba(255,170,120,0.35),
+    0 0 30px rgba(255,200,150,0.7);
+}
+
+.glow-love:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.8),
+    0 20px 40px rgba(170,140,255,0.35),
+    0 0 30px rgba(200,180,255,0.7);
+}
+
+/* ======================================================
+   FLOATING HEARTS
+====================================================== */
+.hearts span {
+  position: fixed;
+  bottom: -10px;
+  font-size: 18px;
+  opacity: 0.7;
+  animation: floatUp linear infinite;
+}
+
+/* ======================================================
+   ANIMATIONS
+====================================================== */
+@keyframes poemFade {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes inviteFloat {
+  0%,100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+@keyframes heartPulse {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+@keyframes glowPulse {
+  0%,100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes heartRotate {
+  from { transform: rotate(0deg) scale(0.96); }
+  to   { transform: rotate(360deg) scale(0.96); }
+}
+
+@keyframes heartPulseBg {
+  0% { transform: scale(0.96); opacity: 0.28; }
+  50% { transform: scale(1.05); opacity: 0.45; }
+  100% { transform: scale(0.96); opacity: 0.28; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(10deg);
+    opacity: 0;
+  }
+}
+/* ======================================================
+   MOBILE RESPONSIVE
+====================================================== */
+@media (max-width: 768px) {
+
+  /* ---------- HERO LAYOUT ---------- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 48px;
+    padding: 32px 6vw 64px;
+  }
+
+  /* ---------- HERO ORDER (TOP → BOTTOM) ---------- */
+  .hero-heart {
+    order: 1;
+  }
+
+  .hero-gif {
+    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .photo-stack {
+    order: 3;
+  }
+  /* ---------- PHOTO STACK ---------- */
+  .photo-stack {
+    width: 260px;
+    height: 340px;
+    touch-action: pan-y;
+  }
+
+  .hero-photo {
+    border-radius: 14px;
+  }
+
+  /* ---------- GIF ---------- */
+  .hero-gif-img {
+    width: 200px;
+  }
+
+  /* ---------- POEM ---------- */
+  .hero-poem {
+    max-width: 90%;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* ---------- DIVIDER ---------- */
+  .hero-divider {
+    display: none;
+  }
+
+  /* ---------- HEART SECTION ---------- */
+  .heart {
+    font-size: 5.6rem;
+  }
+
+  .heart-glow {
+    width: 260px;
+    height: 260px;
+    filter: blur(30px);
+  }
+
+  .hero-text {
+    margin-top: 12px;
+    font-size: 1.05rem;
+  }
+
+  /* ---------- BACKGROUND HEART ---------- */
+  .hero-bg-heart {
+    font-size: 340px;
+    filter: blur(60px);
+    opacity: 0.28;
+  }
+
+  /* ---------- TITLE ---------- */
+  .home-container h1 {
+    font-size: 2.4rem;
+  }
+
+  .home-container p {
+    font-size: 1rem;
+  }
+
+  /* ---------- SCROLL INVITE ---------- */
+  .scroll-invite {
+    margin-top: 16px;
+    font-size: 0.85rem;
+  }
+
+  /* ---------- CARD GRID ---------- */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    justify-items: center;   /* ⭐ centers cards horizontally */
+    align-items: center;
+
+    width: 100%;
+    max-width: 360px;
+
+    margin: 40px auto;
+    gap: 22px;
+  }
+
+  .card {
+    width: 100%;             /* card fills centered column */
+    max-width: 300px;        /* prevents stretching */
+    height: 120px;
+  }
+
+  /* ---------- FLOATING HEARTS ---------- */
+  .hearts span {
+    font-size: 14px;
+  }
+}
+
+/* ======================================================
+   SMALL PHONES (≤ 420px)
+====================================================== */
+@media (max-width: 420px) {
+
+  .photo-stack {
+    width: 220px;
+    height: 300px;
+  }
+
+  .hero-gif-img {
+    width: 170px;
+  }
+
+  .hero-poem {
+    font-size: 0.9rem;
+  }
+
+  .heart {
+    font-size: 4.8rem;
+  }
+
+  .hero-bg-heart {
+    font-size: 280px;
+    filter: blur(55px);
+  }
+
+  .home-container h1 {
+    font-size: 2.1rem;
+  }
+
+  .card {
+    max-width: 280px;
+    height: 110px;
+  }
+}
+
